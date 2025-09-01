@@ -1,0 +1,159 @@
+/* Advanced Menu Frontend Styles */
+
+/* أنماط أساسية للأيقونات */
+.nav-menu a i,
+.mobile-nav-menu a i,
+.footer-links a i {
+    margin-right: 0.5rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+/* تأثيرات hover للأيقونات */
+.nav-menu a:hover i,
+.mobile-nav-menu a:hover i,
+.footer-links a:hover i {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* أيقونات تلقائية للعناصر الشائعة */
+.nav-menu a[href*="/"]::before,
+.mobile-nav-menu a[href*="/"]::before {
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-right: 0.5rem;
+    display: inline-block;
+}
+
+/* أيقونات محددة حسب الرابط */
+.nav-menu a[href$="/"]::before,
+.nav-menu a[href*="home"]::before { content: "\f015"; } /* home */
+
+.nav-menu a[href*="ctf"]::before,
+.nav-menu a[href*="map"]::before { content: "\f279"; } /* map */
+
+.nav-menu a[href*="resources"]::before,
+.nav-menu a[href*="book"]::before { content: "\f02d"; } /* book */
+
+.nav-menu a[href*="articles"]::before,
+.nav-menu a[href*="news"]::before { content: "\f1ea"; } /* newspaper */
+
+.nav-menu a[href*="leaderboard"]::before,
+.nav-menu a[href*="trophy"]::before { content: "\f091"; } /* trophy */
+
+.nav-menu a[href*="profile"]::before,
+.nav-menu a[href*="user"]::before { content: "\f007"; } /* user */
+
+.nav-menu a[href*="login"]::before { content: "\f2f6"; } /* sign-in-alt */
+
+.nav-menu a[href*="register"]::before { content: "\f234"; } /* user-plus */
+
+.nav-menu a[href*="logout"]::before { content: "\f2f5"; } /* sign-out-alt */
+
+.nav-menu a[href*="contact"]::before { content: "\f0e0"; } /* envelope */
+
+.nav-menu a[href*="about"]::before { content: "\f05a"; } /* info-circle */
+
+/* إخفاء الأيقونات التلقائية عندما تكون هناك أيقونة مخصصة */
+.nav-menu a i + *::before,
+.mobile-nav-menu a i + *::before {
+    display: none;
+}
+
+/* تحسين عرض الأيقونات في القوائم الفرعية */
+.nav-menu .sub-menu a i {
+    margin-right: 0.3rem;
+    font-size: 0.9em;
+}
+
+.nav-menu .sub-menu a::before {
+    margin-right: 0.3rem;
+    font-size: 0.9em;
+}
+
+/* أنماط خاصة للقوائم المنسدلة */
+.nav-menu .menu-item-has-children > a::after {
+    content: "\f107"; /* chevron-down */
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-left: 0.5rem;
+    transition: transform 0.3s ease;
+}
+
+.nav-menu .menu-item-has-children:hover > a::after {
+    transform: rotate(180deg);
+}
+
+/* أنماط للعناصر النشطة */
+.nav-menu .current-menu-item > a,
+.nav-menu .current-menu-parent > a,
+.nav-menu .current_page_item > a {
+    color: var(--primary-color, #00d4ff) !important;
+}
+
+.nav-menu .current-menu-item > a i,
+.nav-menu .current-menu-parent > a i,
+.nav-menu .current_page_item > a i {
+    color: var(--primary-color, #00d4ff) !important;
+    transform: scale(1.1);
+}
+
+/* أنماط متجاوبة للأيقونات */
+@media (max-width: 768px) {
+    .mobile-nav-menu a i {
+        margin-right: 0.7rem;
+        width: 20px;
+        text-align: center;
+    }
+    
+    .mobile-nav-menu a::before {
+        margin-right: 0.7rem;
+        width: 20px;
+        text-align: center;
+    }
+}
+
+/* أنماط للقوائم الفرعية */
+.nav-menu .sub-menu {
+    background: rgba(26, 26, 46, 0.95);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    min-width: 200px;
+}
+
+.nav-menu .sub-menu a {
+    padding: 0.8rem 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.nav-menu .sub-menu a:last-child {
+    border-bottom: none;
+}
+
+/* تأثيرات خاصة للأيقونات */
+@keyframes iconPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.nav-menu .menu-item.special-item a i {
+    animation: iconPulse 2s infinite;
+}
+
+/* أنماط للشارات والإشعارات */
+.nav-menu .menu-item-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e94560;
+    color: white;
+    border-radius: 50%;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}

@@ -1,0 +1,106 @@
+/* Advanced Menu Admin Styles */
+
+.field-icon,
+.field-custom-css {
+    margin: 10px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border-radius: 5px;
+    border-left: 4px solid #0073aa;
+}
+
+.field-icon label,
+.field-custom-css label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+.field-icon small,
+.field-custom-css small {
+    color: #666;
+    font-style: italic;
+}
+
+.edit-menu-item-icon,
+.edit-menu-item-custom-css {
+    width: 100%;
+    margin-top: 5px;
+}
+
+.edit-menu-item-custom-css {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    background: #1e1e1e;
+    color: #fff;
+    border: 1px solid #444;
+    border-radius: 4px;
+    padding: 10px;
+}
+
+.edit-menu-item-custom-css::placeholder {
+    color: #888;
+}
+
+/* تحسين عرض معرفات العناصر */
+.menu-item-settings .field-icon {
+    order: 1;
+}
+
+.menu-item-settings .field-custom-css {
+    order: 2;
+}
+
+/* تحسين واجهة القوائم */
+.menu-item-handle {
+    position: relative;
+}
+
+.menu-item-handle::after {
+    content: attr(data-item-id);
+    position: absolute;
+    top: 5px;
+    right: 10px;
+    background: #0073aa;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* أنماط محرر CSS */
+.advanced-menu-css-editor {
+    background: #1e1e1e;
+    color: #fff;
+    font-family: 'Courier New', monospace;
+    border: 1px solid #444;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+.advanced-menu-css-editor:focus {
+    border-color: #0073aa;
+    box-shadow: 0 0 5px rgba(0, 115, 170, 0.3);
+}
+
+/* عرض معاينة الأيقونات */
+.icon-preview {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 5px;
+    background: #0073aa;
+    color: white;
+    border-radius: 3px;
+    min-width: 30px;
+    text-align: center;
+}
+
+.icon-preview.empty {
+    background: #ddd;
+    color: #999;
+}
+
+.icon-preview.empty::before {
+    content: "؟";
+}
